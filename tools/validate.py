@@ -25,7 +25,7 @@ BIOME_CONDITIONS = {"apoli:temperature"}
 BLOCK_CONDITIONS = {"apoli:offset", "apoli:fluid"}
 FLUID_CONDITIONS = {"apoli:in_tag"}
 DAMAGE_CONDITIONS = {"apoli:and", "apoli:or", "apoli:name", "apoli:in_tag", "apoli:attacker"}
-ITEM_CONDITIONS = {"apoli:or", "apoli:ingredient"}
+ITEM_CONDITIONS = {"apoli:or", "apoli:ingredient", "apoli:empty"}
 ITEM_ACTIONS = {"apoli:consume"}
 ENTITY_ACTIONS = {"apoli:gain_air", "apoli:execute_command", "apoli:and", "apoli:if_else_list",
                   "apoli:change_resource", "apoli:damage", "apoli:play_sound",

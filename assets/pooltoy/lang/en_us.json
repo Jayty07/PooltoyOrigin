@@ -6,7 +6,7 @@
   "power.pooltoy.buoyant.name": "Buoyant",
   "power.pooltoy.buoyant.description": "While you hold at least 50% air you can't go underwater: water always pushes you back to the surface, and you move 50% faster through it. Below 50% you ride low and can be pushed under; below 25% you sink like anyone else.",
   "power.pooltoy.floaty_jump.name": "Floaty Jump",
-  "power.pooltoy.floaty_jump.description": "From 50% to 150% air you jump higher, and with at least 25% you drift slowly back down (sneak to fall at normal speed). Below 25% you are too limp to jump properly, below 5% you manage barely half a jump, and past 200% you are too round: your jump is halved.",
+  "power.pooltoy.floaty_jump.description": "From 50% to 150% air you jump higher, and with at least 25% you drift slowly back down (sneak to fall at normal speed). Below 25% you are too limp to jump properly, at 5% or less you manage barely half a jump, and past 200% you are too round: your jump is halved.",
   "power.pooltoy.air_reserve.name": "Air Reserve",
   "power.pooltoy.air_reserve.description": "The air inside you doubles as a breath supply: while you have any, you can stay underwater twice as long.",
   "power.pooltoy.weakness_sharp.name": "Puncturable",
@@ -18,7 +18,7 @@
   "power.pooltoy.wide.name": "Inflated",
   "power.pooltoy.wide.description": "At full pressure you look 1.25x as wide as a normal player, but your hitbox is 1.66x as wide (about 1 block), so you can't fit through 1-block gaps unless you let some air out. Requires the Pehkui mod.",
   "power.pooltoy.deflate.name": "Deflating",
-  "power.pooltoy.deflate.description": "Your size follows your air, not your health. As you lose air you shrink, sag and slow down, until at 0% you are a limp half-height heap at half speed that fits through 1-block gaps. Past 100% you swell instead, up to 1.5x as tall and 2.2x as wide at 300%, and every pump past full costs another 2% speed (80% slower at 300%). Size changes require the Pehkui mod.",
+  "power.pooltoy.deflate.description": "Your size follows your air, not your health. As you lose air you shrink, sag and slow down (15% slower under 75% air, 30% under 50%, 50% under 25%), until at 5% or less you are a limp half-height heap, 70% slower, that fits through 1-block gaps. Past 100% you swell instead, up to 1.5x as tall and 2.2x as wide at 300%, and every pump past full costs another 2% speed (80% slower at 300%). Size changes require the Pehkui mod.",
   "power.pooltoy.leak.name": "Leaky",
   "power.pooltoy.leak.description": "Every piercing hit or burn adds a hole (up to 5). Each hole hisses out 2% air per second and never closes on its own. Hold a patch (slime ball, honeycomb, leather, rabbit hide or phantom membrane) and press the primary ability key to seal one hole. Getting pierced while overinflated makes you burst: three holes at once and 40% of your air gone.",
   "power.pooltoy.squeaky.name": "Squeaky",
@@ -26,7 +26,7 @@
   "power.pooltoy.squishy.name": "Squishy",
   "power.pooltoy.squishy.description": "You squash and bounce back with a squeak (camera included) when you land or get hit, and squish down wider when you crouch. With 50% air or more, falls of 2+ blocks bounce you back up unless you're sneaking. Requires the Pehkui mod.",
   "power.pooltoy.air.name": "Air Pressure",
-  "power.pooltoy.air.description": "You have an air gauge (0-300%, full at 100%). Hold the primary ability key to pump yourself up (costs hunger), or the secondary key to open your valve: the escaping air jets you forward. You can keep pumping far past full, all the way to 300%, but every pump makes you rounder and slower, and past 200% you can no longer reach your own valve. From there only another player can let your air out, by sneaking and right-clicking you. Up to 200% an overinflated pooltoy slowly settles back to 100%; heat (hot biomes, the Nether, being on fire) expands your air and cold shrinks it.",
+  "power.pooltoy.air.description": "You have an air gauge (0-300%, full at 100%). Hold the primary ability key to pump yourself up (costs hunger), or the secondary key to open your valve: the escaping air jets you forward. Both have limits. At 5% air or less you are too flat to pump yourself, and past 200% too round to reach your own valve. Then only another player can help: right-clicking you with an empty hand blows you up, sneak + right-click lets air out. You can pump far past full, up to 300%, but every pump makes you rounder and slower. Up to 200% an overinflated pooltoy slowly settles back to 100%; heat (hot biomes, the Nether, being on fire) expands your air and cold shrinks it.",
   "power.pooltoy.limp.name": "Limp",
   "power.pooltoy.limp.description": "Without air your limbs have nothing to push with. Below 50% air you hit 25% weaker and mine 25% slower. Below 25% both are halved, you can't sprint, and you drag through water 30% slower."
 }

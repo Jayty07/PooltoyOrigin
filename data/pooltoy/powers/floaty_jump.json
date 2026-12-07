@@ -82,7 +82,7 @@
     "condition": {
       "type": "apoli:resource",
       "resource": "pooltoy:air_pressure",
-      "comparison": "<",
+      "comparison": "<=",
       "compare_to": 5
     },
     "modifier": {

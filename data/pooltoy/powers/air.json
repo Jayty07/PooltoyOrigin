@@ -75,6 +75,20 @@
           "condition": {
             "type": "apoli:resource",
             "resource": "pooltoy:air_pressure",
+            "comparison": "<=",
+            "compare_to": 5
+          },
+          "action": {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.puffer_fish.blow_out",
+            "volume": 0.5,
+            "pitch": 0.6
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
             "compare_to": 300
           },
@@ -271,6 +285,56 @@
               "z": 0.4
             },
             "offset_y": 0.9
+          }
+        ]
+      }
+    }
+  },
+  "helping_breath": {
+    "type": "apoli:action_on_being_used",
+    "hands": [
+      "main_hand"
+    ],
+    "item_condition": {
+      "type": "apoli:empty"
+    },
+    "bientity_condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:actor_condition",
+          "condition": {
+            "type": "apoli:sneaking",
+            "inverted": true
+          }
+        },
+        {
+          "type": "apoli:target_condition",
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
+            "comparison": "<",
+            "compare_to": 300
+          }
+        }
+      ]
+    },
+    "bientity_action": {
+      "type": "apoli:target_action",
+      "action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:change_resource",
+            "resource": "pooltoy:air_pressure",
+            "change": 10,
+            "operation": "add"
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.puffer_fish.blow_up",
+            "volume": 1,
+            "pitch": 1
           }
         ]
       }
