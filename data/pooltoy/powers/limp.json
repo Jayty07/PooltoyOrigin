@@ -1,0 +1,121 @@
+{
+  "type": "apoli:multiple",
+  "name": "power.pooltoy.limp.name",
+  "description": "power.pooltoy.limp.description",
+  "hidden": false,
+  "no_sprint": {
+    "type": "apoli:prevent_sprinting",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": "<",
+      "compare_to": 25
+    }
+  },
+  "soft_hits": {
+    "type": "apoli:modify_damage_dealt",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">=",
+          "compare_to": 25
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": "<",
+          "compare_to": 50
+        }
+      ]
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.25
+    }
+  },
+  "flat_hits": {
+    "type": "apoli:modify_damage_dealt",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": "<",
+      "compare_to": 25
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.5
+    }
+  },
+  "soft_digging": {
+    "type": "apoli:modify_break_speed",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">=",
+          "compare_to": 25
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": "<",
+          "compare_to": 50
+        }
+      ]
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.25
+    }
+  },
+  "flat_digging": {
+    "type": "apoli:modify_break_speed",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": "<",
+      "compare_to": 25
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.5
+    }
+  },
+  "waterlogged": {
+    "type": "apoli:modify_velocity",
+    "axes": [
+      "x",
+      "z"
+    ],
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.3
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:in_block",
+          "block_condition": {
+            "type": "apoli:fluid",
+            "fluid_condition": {
+              "type": "apoli:in_tag",
+              "tag": "minecraft:water"
+            }
+          }
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": "<",
+          "compare_to": 25
+        }
+      ]
+    }
+  }
+}

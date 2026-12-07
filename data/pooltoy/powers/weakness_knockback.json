@@ -8,7 +8,7 @@
     "modifier": {
       "attribute": "minecraft:generic.knockback_resistance",
       "name": "Pooltoy knockback weakness",
-      "value": -1.0,
+      "value": -1,
       "operation": "multiply_total"
     }
   },
@@ -31,6 +31,12 @@
       "type": "apoli:add_velocity",
       "z": 0.9,
       "y": 0.25
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": ">=",
+      "compare_to": 25
     }
   }
 }

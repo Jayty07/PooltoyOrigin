@@ -8,5 +8,11 @@
     "sound": "minecraft:entity.fox.ambient",
     "volume": 1,
     "pitch": 1
+  },
+  "condition": {
+    "type": "apoli:resource",
+    "resource": "pooltoy:air_pressure",
+    "comparison": ">=",
+    "compare_to": 25
   }
 }

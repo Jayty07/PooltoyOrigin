@@ -13,6 +13,7 @@ POWER_TYPES = {
     "apoli:action_over_time", "apoli:action_on_callback", "apoli:resource",
     "apoli:action_when_damage_taken", "apoli:conditioned_attribute", "apoli:action_on_land",
     "apoli:active_self", "apoli:action_on_being_used",
+    "apoli:prevent_sprinting", "apoli:modify_damage_dealt", "apoli:modify_break_speed",
 }
 ENTITY_CONDITIONS = {
     "apoli:and", "apoli:or", "apoli:fluid_height", "apoli:sneaking",
