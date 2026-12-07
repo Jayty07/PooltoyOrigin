@@ -11,26 +11,32 @@ POWER_TYPES = {
     "apoli:modify_damage_taken", "apoli:multiple", "apoli:modify_velocity",
     "apoli:attribute", "apoli:modify_jump", "apoli:modify_falling",
     "apoli:action_over_time", "apoli:action_on_callback", "apoli:resource",
-    "apoli:action_when_damage_taken", "apoli:action_on_item_use", "apoli:conditioned_attribute", "apoli:action_on_land",
+    "apoli:action_when_damage_taken", "apoli:conditioned_attribute", "apoli:action_on_land",
+    "apoli:active_self",
 }
 ENTITY_CONDITIONS = {
     "apoli:and", "apoli:or", "apoli:fluid_height", "apoli:sneaking",
     "apoli:swimming", "apoli:fall_flying", "apoli:submerged_in", "apoli:equipped_item",
     "apoli:relative_health", "apoli:health", "apoli:resource", "apoli:fall_distance",
-    "apoli:in_block",
+    "apoli:in_block", "apoli:biome", "apoli:dimension", "apoli:on_fire",
 }
+BIOME_CONDITIONS = {"apoli:temperature"}
 BLOCK_CONDITIONS = {"apoli:offset", "apoli:fluid"}
 FLUID_CONDITIONS = {"apoli:in_tag"}
 DAMAGE_CONDITIONS = {"apoli:and", "apoli:or", "apoli:name", "apoli:in_tag", "apoli:attacker"}
-ITEM_CONDITIONS = {"apoli:or", "apoli:ingredient", "apoli:food"}
+ITEM_CONDITIONS = {"apoli:or", "apoli:ingredient"}
+ITEM_ACTIONS = {"apoli:consume"}
 ENTITY_ACTIONS = {"apoli:gain_air", "apoli:execute_command", "apoli:and", "apoli:if_else_list",
                   "apoli:change_resource", "apoli:damage", "apoli:play_sound",
-                  "apoli:delay", "apoli:if_else", "apoli:add_velocity"}
+                  "apoli:delay", "apoli:if_else", "apoli:add_velocity",
+                  "apoli:exhaust", "apoli:spawn_particles", "apoli:equipped_item_action"}
 BIENTITY_ACTIONS = {"apoli:add_velocity"}
 
 POWER_META_KEYS = {"type", "name", "description", "hidden", "condition", "loading_priority", "badges"}
 
 errors = []
+resource_refs = []
+resources = set()
 
 
 def err(path, msg):
@@ -52,8 +58,15 @@ def check_type(path, obj, allowed, kind):
         err(path, f"unknown/unverified {kind} type {t!r}")
 
 
+def check_resource(path, obj):
+    """Records a pooltoy:<file>_<subpower> resource reference, checked in main()."""
+    if isinstance(obj.get("resource"), str):
+        resource_refs.append((path, obj["resource"]))
+
+
 def walk_condition(path, cond, allowed, kind, nested=None):
     check_type(path, cond, allowed, kind)
+    check_resource(path, cond)
     for sub in cond.get("conditions", []):
         walk_condition(path, sub, allowed, kind, nested)
     if nested:
@@ -66,12 +79,17 @@ ITEM_NESTED = {}
 BLOCK_NESTED = {"fluid_condition": (FLUID_CONDITIONS, "fluid condition", {})}
 BLOCK_NESTED["condition"] = (BLOCK_CONDITIONS, "block condition", BLOCK_NESTED)
 ENTITY_NESTED = {"item_condition": (ITEM_CONDITIONS, "item condition", ITEM_NESTED),
-                 "block_condition": (BLOCK_CONDITIONS, "block condition", BLOCK_NESTED)}
+                 "block_condition": (BLOCK_CONDITIONS, "block condition", BLOCK_NESTED),
+                 "condition": (BIOME_CONDITIONS, "biome condition", {})}
 DAMAGE_NESTED = {"entity_condition": (ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)}
 
 
 def walk_entity_action(path, action):
     check_type(path, action, ENTITY_ACTIONS, "entity action")
+    if action.get("type") == "apoli:equipped_item_action":
+        check_type(path, action.get("action"), ITEM_ACTIONS, "item action")
+        return
+    check_resource(path, action)
     if "condition" in action:
         walk_condition(path, action["condition"], ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)
     for key in ("action", "if_action", "else_action"):
@@ -91,6 +109,9 @@ def check_power(path, power, top_level):
         walk_condition(path, power["condition"], ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)
     if "item_condition" in power:
         walk_condition(path, power["item_condition"], ITEM_CONDITIONS, "item condition", ITEM_NESTED)
+    hud_condition = power.get("hud_render", {}).get("condition")
+    if hud_condition:
+        walk_condition(path, hud_condition, ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)
     if "damage_condition" in power:
         walk_condition(path, power["damage_condition"], DAMAGE_CONDITIONS, "damage condition", DAMAGE_NESTED)
     for key in power:
@@ -102,6 +123,8 @@ def check_power(path, power, top_level):
         for key, sub in power.items():
             if key not in POWER_META_KEYS:
                 check_power(path, sub, False)
+                if sub.get("type") == "apoli:resource":
+                    resources.add(f"pooltoy:{path.stem}_{key}")
     return power
 
 
@@ -145,6 +168,10 @@ def main():
                 if power.get(key) != expected:
                     err(power_path, f"{key} should be {expected!r}")
                 used_keys.add(expected)
+
+    for path, resource in resource_refs:
+        if resource not in resources:
+            err(path, f"references missing resource {resource!r}")
 
     for dt_path in sorted((ROOT / "data").glob("*/damage_type/*.json")):
         used_keys.add(f"death.attack.{(load(dt_path) or {}).get('message_id')}")

@@ -5,6 +5,12 @@
   "hidden": false,
   "land": {
     "type": "apoli:action_on_land",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": ">=",
+      "compare_to": 50
+    },
     "entity_action": {
       "type": "apoli:and",
       "actions": [
@@ -401,7 +407,7 @@
     "type": "apoli:action_when_damage_taken",
     "damage_condition": {
       "type": "apoli:name",
-      "name": "pooltoy.leak",
+      "name": "pooltoy.pop",
       "inverted": true
     },
     "entity_action": {

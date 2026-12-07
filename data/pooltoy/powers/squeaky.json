@@ -3,15 +3,10 @@
   "name": "power.pooltoy.squeaky.name",
   "description": "power.pooltoy.squeaky.description",
   "hidden": false,
-  "damage_condition": {
-    "type": "apoli:name",
-    "name": "pooltoy.leak",
-    "inverted": true
-  },
   "entity_action": {
     "type": "apoli:play_sound",
     "sound": "minecraft:entity.fox.ambient",
-    "volume": 1.0,
-    "pitch": 1.0
+    "volume": 1,
+    "pitch": 1
   }
 }

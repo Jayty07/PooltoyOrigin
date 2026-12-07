@@ -8,10 +8,6 @@
     "actions": [
       {
         "type": "apoli:execute_command",
-        "command": "scale reset pehkui:width @s"
-      },
-      {
-        "type": "apoli:execute_command",
         "command": "scale set pehkui:hitbox_width 1.66 @s"
       },
       {
@@ -23,10 +19,6 @@
   "entity_action_respawned": {
     "type": "apoli:and",
     "actions": [
-      {
-        "type": "apoli:execute_command",
-        "command": "scale reset pehkui:width @s"
-      },
       {
         "type": "apoli:execute_command",
         "command": "scale set pehkui:hitbox_width 1.66 @s"

@@ -11,112 +11,254 @@
       "actions": [
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.9
+            "compare_to": 115
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 1 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 1.08 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 1.12 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.8
+            "compare_to": 95
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.95 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 1 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 1 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.7
+            "compare_to": 85
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.9 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.95 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.95 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.6
+            "compare_to": 75
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.85 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.9 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.9 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.5
+            "compare_to": 65
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.8 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.85 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.85 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.4
+            "compare_to": 55
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.75 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.8 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.8 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.3
+            "compare_to": 45
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.7 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.75 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.76 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.2
+            "compare_to": 35
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.65 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.7 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.72 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.1
+            "compare_to": 25
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.6 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.65 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.68 @s"
+              }
+            ]
           }
         },
         {
           "condition": {
-            "type": "apoli:relative_health",
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
             "comparison": ">=",
-            "compare_to": 0.0
+            "compare_to": 15
           },
           "action": {
-            "type": "apoli:execute_command",
-            "command": "scale set pehkui:height 0.55 @s"
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.6 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.65 @s"
+              }
+            ]
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
+            "comparison": ">=",
+            "compare_to": 5
+          },
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.55 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.62 @s"
+              }
+            ]
+          }
+        },
+        {
+          "condition": {
+            "type": "apoli:resource",
+            "resource": "pooltoy:air_pressure",
+            "comparison": ">=",
+            "compare_to": 0
+          },
+          "action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:height 0.5 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:width 0.6 @s"
+              }
+            ]
           }
         }
       ]
@@ -125,12 +267,30 @@
   "setup": {
     "type": "apoli:action_on_callback",
     "entity_action_gained": {
-      "type": "apoli:execute_command",
-      "command": "scale delay set pehkui:height 10 @s"
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay set pehkui:height 10 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay set pehkui:width 10 @s"
+        }
+      ]
     },
     "entity_action_respawned": {
-      "type": "apoli:execute_command",
-      "command": "scale delay set pehkui:height 10 @s"
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay set pehkui:height 10 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay set pehkui:width 10 @s"
+        }
+      ]
     },
     "entity_action_removed": {
       "type": "apoli:and",
@@ -142,8 +302,32 @@
         {
           "type": "apoli:execute_command",
           "command": "scale delay reset pehkui:height @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale reset pehkui:width @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay reset pehkui:width @s"
         }
       ]
+    }
+  },
+  "stiff": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 10,
+    "modifier": {
+      "attribute": "minecraft:generic.movement_speed",
+      "name": "Pooltoy air pressure speed taut",
+      "value": -0.1,
+      "operation": "multiply_total"
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": ">",
+      "compare_to": 110
     }
   },
   "slow_1": {
@@ -151,22 +335,24 @@
     "tick_rate": 10,
     "modifier": {
       "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 1",
-      "value": -0.0378,
+      "name": "Pooltoy air pressure speed 1",
+      "value": -0.1,
       "operation": "multiply_total"
     },
     "condition": {
       "type": "apoli:and",
       "conditions": [
         {
-          "type": "apoli:relative_health",
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
           "comparison": ">=",
-          "compare_to": 0.8
+          "compare_to": 50
         },
         {
-          "type": "apoli:relative_health",
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
           "comparison": "<",
-          "compare_to": 0.9
+          "compare_to": 75
         }
       ]
     }
@@ -176,22 +362,24 @@
     "tick_rate": 10,
     "modifier": {
       "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 2",
-      "value": -0.0756,
+      "name": "Pooltoy air pressure speed 2",
+      "value": -0.2,
       "operation": "multiply_total"
     },
     "condition": {
       "type": "apoli:and",
       "conditions": [
         {
-          "type": "apoli:relative_health",
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
           "comparison": ">=",
-          "compare_to": 0.7
+          "compare_to": 25
         },
         {
-          "type": "apoli:relative_health",
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
           "comparison": "<",
-          "compare_to": 0.8
+          "compare_to": 50
         }
       ]
     }
@@ -201,22 +389,24 @@
     "tick_rate": 10,
     "modifier": {
       "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 3",
-      "value": -0.1133,
+      "name": "Pooltoy air pressure speed 3",
+      "value": -0.35,
       "operation": "multiply_total"
     },
     "condition": {
       "type": "apoli:and",
       "conditions": [
         {
-          "type": "apoli:relative_health",
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
           "comparison": ">=",
-          "compare_to": 0.6
+          "compare_to": 5
         },
         {
-          "type": "apoli:relative_health",
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
           "comparison": "<",
-          "compare_to": 0.7
+          "compare_to": 25
         }
       ]
     }
@@ -226,149 +416,15 @@
     "tick_rate": 10,
     "modifier": {
       "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 4",
-      "value": -0.1511,
+      "name": "Pooltoy air pressure speed 4",
+      "value": -0.5,
       "operation": "multiply_total"
     },
     "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:relative_health",
-          "comparison": ">=",
-          "compare_to": 0.5
-        },
-        {
-          "type": "apoli:relative_health",
-          "comparison": "<",
-          "compare_to": 0.6
-        }
-      ]
-    }
-  },
-  "slow_5": {
-    "type": "apoli:conditioned_attribute",
-    "tick_rate": 10,
-    "modifier": {
-      "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 5",
-      "value": -0.1889,
-      "operation": "multiply_total"
-    },
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:relative_health",
-          "comparison": ">=",
-          "compare_to": 0.4
-        },
-        {
-          "type": "apoli:relative_health",
-          "comparison": "<",
-          "compare_to": 0.5
-        }
-      ]
-    }
-  },
-  "slow_6": {
-    "type": "apoli:conditioned_attribute",
-    "tick_rate": 10,
-    "modifier": {
-      "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 6",
-      "value": -0.2267,
-      "operation": "multiply_total"
-    },
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:relative_health",
-          "comparison": ">=",
-          "compare_to": 0.3
-        },
-        {
-          "type": "apoli:relative_health",
-          "comparison": "<",
-          "compare_to": 0.4
-        }
-      ]
-    }
-  },
-  "slow_7": {
-    "type": "apoli:conditioned_attribute",
-    "tick_rate": 10,
-    "modifier": {
-      "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 7",
-      "value": -0.2644,
-      "operation": "multiply_total"
-    },
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:relative_health",
-          "comparison": ">=",
-          "compare_to": 0.2
-        },
-        {
-          "type": "apoli:relative_health",
-          "comparison": "<",
-          "compare_to": 0.3
-        }
-      ]
-    }
-  },
-  "slow_8": {
-    "type": "apoli:conditioned_attribute",
-    "tick_rate": 10,
-    "modifier": {
-      "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 8",
-      "value": -0.3022,
-      "operation": "multiply_total"
-    },
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:relative_health",
-          "comparison": ">=",
-          "compare_to": 0.1
-        },
-        {
-          "type": "apoli:relative_health",
-          "comparison": "<",
-          "compare_to": 0.2
-        }
-      ]
-    }
-  },
-  "slow_9": {
-    "type": "apoli:conditioned_attribute",
-    "tick_rate": 10,
-    "modifier": {
-      "attribute": "minecraft:generic.movement_speed",
-      "name": "Pooltoy deflated speed 9",
-      "value": -0.34,
-      "operation": "multiply_total"
-    },
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:relative_health",
-          "comparison": ">=",
-          "compare_to": 0.0
-        },
-        {
-          "type": "apoli:relative_health",
-          "comparison": "<",
-          "compare_to": 0.1
-        }
-      ]
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": "<",
+      "compare_to": 5
     }
   }
 }

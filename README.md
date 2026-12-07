@@ -10,27 +10,39 @@ It ships as **one mod file**, `Pooltoy-<version>.jar`, which works on Forge, Neo
 
 | Power | File | Effect | Apoli type(s) |
 |---|---|---|---|
-| Inflated | `wide.json` | Looks 1.25× as wide, hitbox 1.66× as wide (about 1 block). Needs **Pehkui**; does nothing without it | `apoli:action_on_callback` + `apoli:execute_command` (`scale set pehkui:model_width 1.25` / `pehkui:hitbox_width 1.66`, reset on removal, reapplied on respawn) |
-| Deflating | `deflate.json` | Height and speed shrink with health: 100% at ≥90% health, then per 10% health lost −5% height (Pehkui) and −3.8% speed; 55% height / 66% speed below 10% | `apoli:multiple` → `apoli:action_over_time` (every 10 ticks, `apoli:if_else_list` on `apoli:relative_health` → `scale set pehkui:height …`) + `apoli:action_on_callback` (delay set / reset) + 9× `apoli:conditioned_attribute` (`generic.movement_speed` per health band) |
-| Leaky | `leak.json` | A piercing hit (same hits as Puncturable) starts a leak: −1 health/second (`pooltoy:leak` damage, ignores armor) until you eat any food. Stops at 2 health or less, so it never kills | `apoli:multiple` → `apoli:resource` (flag) + `apoli:action_when_damage_taken` + `apoli:action_over_time` + `apoli:action_on_item_use` |
+| Air Pressure | `air.json` | The air gauge everything else reads: 0–125%, full at 100%, shown as a HUD bar. **Pump** (hold the primary ability key): +5% per pump, costs hunger; past 100% you overinflate, and pumping at 125% makes you **burst** (4 hearts of `pooltoy:pop` damage, all air lost, 3 holes). **Valve** (hold the secondary key): −5% per puff, and the jet pushes you the way you're looking. Slow seepage: −1% per 30 s down to 60%, −1% per 5 s while overinflated. **Heat** (Nether, hot biomes with temperature ≥ 1.5, or being on fire) expands the air: +1% per 5 s up to 115%. **Cold** (biome temperature < 0.15) shrinks it: −1% per 5 s down to 75%. Respawning refills to 100% and removes all holes | `apoli:multiple` → `apoli:resource` + 2× `apoli:active_self` + 4× `apoli:action_over_time` + `apoli:action_on_callback` |
+| Inflated | `wide.json` | At full pressure: looks 1.25× as wide, hitbox 1.66× as wide (about 1 block). Both scale with air (see Deflating). Needs **Pehkui**; does nothing without it | `apoli:action_on_callback` + `apoli:execute_command` (`scale set pehkui:model_width 1.25` / `pehkui:hitbox_width 1.66`, reset on removal, reapplied on respawn) |
+| Deflating | `deflate.json` | Size and speed follow **air pressure**, not health. Pehkui `height`/`width` go from 108%/112% (overinflated) through 100% (95–114% air) down to 50%/60% at 0% air, where the hitbox is about 0.9 blocks tall and 0.6 wide, so a flat pooltoy fits through 1-block gaps. Speed: −10% under 75% air, −20% under 50%, −35% under 25%, −50% when flat; −10% when overinflated past 110% (stiff) | `apoli:multiple` → `apoli:action_over_time` (every 10 ticks, `apoli:if_else_list` on `apoli:resource` → `scale set pehkui:height …` / `pehkui:width …`) + `apoli:action_on_callback` (delay set / reset) + 5× `apoli:conditioned_attribute` (`generic.movement_speed` per pressure band) |
+| Leaky | `leak.json` | Holes, not health loss. Each piercing hit (same hits as Puncturable) adds 1 hole, each burn adds 1 (at most one per 3 s), up to 5; a second HUD bar shows them. Each hole leaks 2% air per second, with a hiss that gets louder with more holes (bubbles underwater). Holes never close on their own: hold a patch item and press the primary key to seal one (uses up the item). Pierced while overinflated (>100% air): **burst**, +3 holes and −40% air at once | `apoli:multiple` → `apoli:resource` (hole count) + 2× `apoli:action_when_damage_taken` + `apoli:action_over_time` |
 | Squishy | `squishy.json` | Squash-and-stretch (Pehkui `model_height`/`model_width`/`eye_height`, hitbox unchanged) when landing or hit; squishes down and wider while crouching. Each squish plays `entity.fox.ambient` (hit squeak comes from Squeaky). Landings under 2 blocks get a small, quieter squish; 2+ blocks get the full squash and bounce you back up (not while sneaking). Needs **Pehkui** | `apoli:multiple` → `apoli:action_on_land`, `apoli:action_when_damage_taken`, `apoli:action_over_time` (`rising_action`/`falling_action` on `apoli:sneaking`), `apoli:delay` + `apoli:if_else` sequencing |
 | Squeaky | `squeaky.json` | Fox squeak (`entity.fox.ambient`) when hurt (on top of the normal hurt sound) | `apoli:action_when_damage_taken` + `apoli:play_sound` |
-| Bouncy | `bouncy.json` | No fall damage | `apoli:modify_damage_taken` |
-| Buoyant | `buoyant.json` | Can't go underwater: forced back up whenever water is above chest height or over your head; +50% horizontal speed in water | `apoli:multiple` → 3× `apoli:modify_velocity` (`min_total` on Y: a floor on upward movement) |
-| Floaty Jump | `floaty_jump.json` | +25% jump velocity; slow fall (sneak to fall normally) | `apoli:multiple` → `apoli:modify_jump` + `apoli:modify_falling` |
-| Air Reserve | `air_reserve.json` | Air runs out half as fast underwater | `apoli:action_over_time` + `apoli:gain_air` |
-| Puncturable | `weakness_sharp.json` | +50% damage from arrows, tridents, sword/axe hits, thorns, cactus, berry bushes, bee stings, dripstone | `apoli:modify_damage_taken` |
-| Meltable | `weakness_fire.json` | Double damage from fire, lava, magma blocks, fireballs | `apoli:modify_damage_taken` |
+| Bouncy | `bouncy.json` | No fall damage at 50% air or more, half fall damage at 25–49%, normal fall damage below 25% | `apoli:multiple` → 2× `apoli:modify_damage_taken` |
+| Buoyant | `buoyant.json` | At 50% air or more you can't go underwater: forced back up whenever water is above chest height or over your head. At 25–49% you only float weakly; below 25% you sink and swim like anyone else (so letting air out is how a pooltoy dives). +50% horizontal speed in water from 25% air | `apoli:multiple` → 3× `apoli:modify_velocity` (`min_total` on Y: a floor on upward movement) |
+| Floaty Jump | `floaty_jump.json` | +25% jump velocity at 50% air or more, −30% below 25%; slow fall with at least 25% air (sneak to fall normally) | `apoli:multiple` → 2× `apoli:modify_jump` + `apoli:modify_falling` |
+| Air Reserve | `air_reserve.json` | Breath runs out half as fast underwater while you have any air pressure left | `apoli:action_over_time` + `apoli:gain_air` |
+| Puncturable | `weakness_sharp.json` | +50% damage from arrows, tridents, sword/axe hits, thorns, cactus, berry bushes, bee stings, dripstone; +100% while overinflated (taut skin); no extra damage below 25% air (nothing left to pop) | `apoli:multiple` → 2× `apoli:modify_damage_taken` |
+| Meltable | `weakness_fire.json` | Double damage from fire, lava, magma blocks, fireballs. Burns also melt holes (see Leaky) | `apoli:modify_damage_taken` |
 | Lightweight | `weakness_knockback.json` | Knockback resistance is removed and each hit adds extra knockback | `apoli:multiple` → `apoli:attribute` + `apoli:modify_damage_taken` |
 
-The "sharp" damage sources are listed in `data/pooltoy/tags/damage_type/sharp.json`. Edit that file to add or remove sources.
+The "sharp" damage sources are listed in `data/pooltoy/tags/damage_type/sharp.json`, and the patch items (slime ball, honeycomb, leather, rabbit hide, phantom membrane) in `data/pooltoy/tags/items/patches.json`. Edit those files to add or remove entries.
+
+### How the air works
+
+| Air | State | What changes |
+|---|---|---|
+| 101–125% | Overinflated | Bigger and taut: 10% slower past 110%, double sharp damage, and a piercing hit bursts you. One pump past 125% bursts you too. Slowly settles back to 100% |
+| 50–100% | Inflated | Everything works: bounce, no fall damage, can't sink, high jump |
+| 25–49% | Soft | Smaller and slower. No bounce or jump boost, half fall damage, floats only weakly |
+| 0–24% | Flat | Small enough for 1-block gaps. Sinks, weak jump, no slow fall, full fall damage, but no extra sharp damage |
+
+The pump and valve use Origins' **primary** and **secondary ability keys** (Options → Controls → Origins; the primary key is G by default, the secondary key is unbound until you set it).
 
 ## Install (Windows)
 
 ### CurseForge app
 
 1. **Create Custom Profile** → Minecraft **1.20.1** → pick **Forge**, **NeoForge** or **Fabric**.
-2. In the profile, use **Add Content** to install **Origins** (the Forge version, or Fabric Origins plus **Fabric API**) and **Pehkui**. Pehkui is optional, but the Inflated, Deflating and Squishy powers need it.
+2. In the profile, use **Add Content** to install **Origins** (the Forge version, or Fabric Origins plus **Fabric API**) and **Pehkui**. Pehkui is optional, but the Inflated, Deflating and Squishy powers need it. Without it the air gauge still drives speed, jumping, floating and damage; you just don't change size.
 3. Click **⋯ → Open Folder**, open the `mods` folder, and drop `Pooltoy-<version>.jar` in.
 4. Press **Play**.
 

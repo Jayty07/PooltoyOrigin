@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:slime_ball",
+    "minecraft:honeycomb",
+    "minecraft:leather",
+    "minecraft:rabbit_hide",
+    "minecraft:phantom_membrane"
+  ]
+}
