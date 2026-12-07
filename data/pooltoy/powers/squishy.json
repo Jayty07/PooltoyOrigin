@@ -405,11 +405,6 @@
   },
   "hit": {
     "type": "apoli:action_when_damage_taken",
-    "damage_condition": {
-      "type": "apoli:name",
-      "name": "pooltoy.pop",
-      "inverted": true
-    },
     "entity_action": {
       "type": "apoli:and",
       "actions": [

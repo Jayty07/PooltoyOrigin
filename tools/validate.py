@@ -12,7 +12,7 @@ POWER_TYPES = {
     "apoli:attribute", "apoli:modify_jump", "apoli:modify_falling",
     "apoli:action_over_time", "apoli:action_on_callback", "apoli:resource",
     "apoli:action_when_damage_taken", "apoli:conditioned_attribute", "apoli:action_on_land",
-    "apoli:active_self",
+    "apoli:active_self", "apoli:action_on_being_used",
 }
 ENTITY_CONDITIONS = {
     "apoli:and", "apoli:or", "apoli:fluid_height", "apoli:sneaking",
@@ -30,7 +30,8 @@ ENTITY_ACTIONS = {"apoli:gain_air", "apoli:execute_command", "apoli:and", "apoli
                   "apoli:change_resource", "apoli:damage", "apoli:play_sound",
                   "apoli:delay", "apoli:if_else", "apoli:add_velocity",
                   "apoli:exhaust", "apoli:spawn_particles", "apoli:equipped_item_action"}
-BIENTITY_ACTIONS = {"apoli:add_velocity"}
+BIENTITY_ACTIONS = {"apoli:add_velocity", "apoli:target_action"}
+BIENTITY_CONDITIONS = {"apoli:and", "apoli:actor_condition", "apoli:target_condition"}
 
 POWER_META_KEYS = {"type", "name", "description", "hidden", "condition", "loading_priority", "badges"}
 
@@ -81,6 +82,7 @@ BLOCK_NESTED["condition"] = (BLOCK_CONDITIONS, "block condition", BLOCK_NESTED)
 ENTITY_NESTED = {"item_condition": (ITEM_CONDITIONS, "item condition", ITEM_NESTED),
                  "block_condition": (BLOCK_CONDITIONS, "block condition", BLOCK_NESTED),
                  "condition": (BIOME_CONDITIONS, "biome condition", {})}
+BIENTITY_NESTED = {"condition": (ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)}
 DAMAGE_NESTED = {"entity_condition": (ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)}
 
 
@@ -119,6 +121,10 @@ def check_power(path, power, top_level):
             walk_entity_action(path, power[key])
     if "bientity_action" in power:
         check_type(path, power["bientity_action"], BIENTITY_ACTIONS, "bi-entity action")
+        if power["bientity_action"].get("type") == "apoli:target_action":
+            walk_entity_action(path, power["bientity_action"].get("action", {}))
+    if "bientity_condition" in power:
+        walk_condition(path, power["bientity_condition"], BIENTITY_CONDITIONS, "bi-entity condition", BIENTITY_NESTED)
     if power.get("type") == "apoli:multiple":
         for key, sub in power.items():
             if key not in POWER_META_KEYS:
