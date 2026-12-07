@@ -503,6 +503,15 @@
       ]
     }
   },
+  "waddle": {
+    "type": "apoli:attribute",
+    "modifier": {
+      "attribute": "minecraft:generic.movement_speed",
+      "name": "Pooltoy waddle",
+      "value": -0.25,
+      "operation": "multiply_total"
+    }
+  },
   "slow_1": {
     "type": "apoli:conditioned_attribute",
     "tick_rate": 10,
