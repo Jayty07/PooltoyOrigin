@@ -9,14 +9,6 @@
       "pooltoy:limb_creak_5"
     ]
   },
-  "squeak": {
-    "subtitle": "subtitles.pooltoy.squeak",
-    "sounds": [
-      "pooltoy:nose_squeak_1",
-      "pooltoy:nose_squeak_2",
-      "pooltoy:nose_squeak_3"
-    ]
-  },
   "pump": {
     "subtitle": "subtitles.pooltoy.pump",
     "sounds": [

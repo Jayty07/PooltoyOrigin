@@ -34,10 +34,6 @@
         {
           "type": "apoli:execute_command",
           "command": "playsound pooltoy:creak player @a ~ ~ ~ 1 0.9"
-        },
-        {
-          "type": "apoli:execute_command",
-          "command": "playsound pooltoy:squeak player @a ~ ~ ~ 0.8 1"
         }
       ]
     },
@@ -118,34 +114,6 @@
       "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.6 1"
     }
   },
-  "squeak_taut": {
-    "type": "apoli:action_over_time",
-    "interval": 27,
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:moving"
-        },
-        {
-          "type": "apoli:resource",
-          "resource": "pooltoy:air_pressure",
-          "comparison": ">",
-          "compare_to": 125
-        },
-        {
-          "type": "apoli:resource",
-          "resource": "pooltoy:air_pressure",
-          "comparison": "<=",
-          "compare_to": 200
-        }
-      ]
-    },
-    "entity_action": {
-      "type": "apoli:execute_command",
-      "command": "playsound pooltoy:squeak player @a ~ ~ ~ 0.5 1"
-    }
-  },
   "creak_bloated": {
     "type": "apoli:action_over_time",
     "interval": 10,
@@ -166,28 +134,6 @@
     "entity_action": {
       "type": "apoli:execute_command",
       "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.9 0.85"
-    }
-  },
-  "squeak_bloated": {
-    "type": "apoli:action_over_time",
-    "interval": 13,
-    "condition": {
-      "type": "apoli:and",
-      "conditions": [
-        {
-          "type": "apoli:moving"
-        },
-        {
-          "type": "apoli:resource",
-          "resource": "pooltoy:air_pressure",
-          "comparison": ">",
-          "compare_to": 200
-        }
-      ]
-    },
-    "entity_action": {
-      "type": "apoli:execute_command",
-      "command": "playsound pooltoy:squeak player @a ~ ~ ~ 0.7 0.9"
     }
   }
 }
