@@ -42,7 +42,7 @@ The pump and valve use Origins' **primary** and **secondary ability keys** (Opti
 
 ## Sounds
 
-The mod carries its own sound events in `assets/pooltoy/sounds.json`: `pooltoy:creak`, `pooltoy:squeak`, `pooltoy:pump` and `pooltoy:valve` (mono Ogg Vorbis files in `assets/pooltoy/sounds/`). They are in the jar and in the resource pack zip; with only the data pack installed those sounds are silent.
+The mod carries its own sound events in `assets/pooltoy/sounds.json`: `pooltoy:creak`, `pooltoy:squeak`, `pooltoy:pump` and `pooltoy:valve` (mono Ogg Vorbis files in `assets/pooltoy/sounds/`). They are in the jar and in the resource pack zip; with only the data pack installed those sounds are silent. Powers play them with the `playsound` command (through `apoli:execute_command`) rather than `apoli:play_sound`, because `apoli:play_sound` only accepts registered sound events and a mod without code can't register any: a power that names an unregistered sound fails to load.
 
 ## Install (Windows)
 

@@ -32,16 +32,12 @@
           "command": "scale set pehkui:eye_height 1.275 @s"
         },
         {
-          "type": "apoli:play_sound",
-          "sound": "pooltoy:creak",
-          "volume": 1,
-          "pitch": 0.9
+          "type": "apoli:execute_command",
+          "command": "playsound pooltoy:creak player @a ~ ~ ~ 1 0.9"
         },
         {
-          "type": "apoli:play_sound",
-          "sound": "pooltoy:squeak",
-          "volume": 0.8,
-          "pitch": 1
+          "type": "apoli:execute_command",
+          "command": "playsound pooltoy:squeak player @a ~ ~ ~ 0.8 1"
         }
       ]
     },
@@ -118,10 +114,8 @@
       ]
     },
     "entity_action": {
-      "type": "apoli:play_sound",
-      "sound": "pooltoy:creak",
-      "volume": 0.6,
-      "pitch": 1
+      "type": "apoli:execute_command",
+      "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.6 1"
     }
   },
   "squeak_taut": {
@@ -148,10 +142,8 @@
       ]
     },
     "entity_action": {
-      "type": "apoli:play_sound",
-      "sound": "pooltoy:squeak",
-      "volume": 0.5,
-      "pitch": 1
+      "type": "apoli:execute_command",
+      "command": "playsound pooltoy:squeak player @a ~ ~ ~ 0.5 1"
     }
   },
   "creak_bloated": {
@@ -172,10 +164,8 @@
       ]
     },
     "entity_action": {
-      "type": "apoli:play_sound",
-      "sound": "pooltoy:creak",
-      "volume": 0.9,
-      "pitch": 0.85
+      "type": "apoli:execute_command",
+      "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.9 0.85"
     }
   },
   "squeak_bloated": {
@@ -196,10 +186,8 @@
       ]
     },
     "entity_action": {
-      "type": "apoli:play_sound",
-      "sound": "pooltoy:squeak",
-      "volume": 0.7,
-      "pitch": 0.9
+      "type": "apoli:execute_command",
+      "command": "playsound pooltoy:squeak player @a ~ ~ ~ 0.7 0.9"
     }
   }
 }

@@ -94,8 +94,13 @@ def walk_entity_action(path, action):
         check_type(path, action.get("action"), ITEM_ACTIONS, "item action")
         return
     check_resource(path, action)
-    if action.get("type") == "apoli:play_sound":
-        sound_refs.append((path, action.get("sound", "")))
+    # apoli:play_sound only accepts registered sound events, and a mod without code can't register any,
+    # so the mod's own sounds are played with the playsound command instead.
+    if action.get("type") == "apoli:play_sound" and not action.get("sound", "").startswith("minecraft:"):
+        err(path, f"apoli:play_sound can only play vanilla sounds, not {action.get('sound')!r}; use playsound")
+    command = action.get("command", "") if action.get("type") == "apoli:execute_command" else ""
+    if command.startswith("playsound "):
+        sound_refs.append((path, command.split()[1]))
     if "condition" in action:
         walk_condition(path, action["condition"], ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)
     for key in ("action", "if_action", "else_action"):

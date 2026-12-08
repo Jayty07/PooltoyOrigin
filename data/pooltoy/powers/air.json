@@ -93,10 +93,8 @@
             "compare_to": 300
           },
           "action": {
-            "type": "apoli:play_sound",
-            "sound": "pooltoy:creak",
-            "volume": 1,
-            "pitch": 0.5
+            "type": "apoli:execute_command",
+            "command": "playsound pooltoy:creak player @a ~ ~ ~ 1 0.5"
           }
         },
         {
@@ -120,16 +118,12 @@
                 "amount": 0.6
               },
               {
-                "type": "apoli:play_sound",
-                "sound": "pooltoy:pump",
-                "volume": 1,
-                "pitch": 1.25
+                "type": "apoli:execute_command",
+                "command": "playsound pooltoy:pump player @a ~ ~ ~ 1 1.25"
               },
               {
-                "type": "apoli:play_sound",
-                "sound": "pooltoy:creak",
-                "volume": 0.8,
-                "pitch": 0.6
+                "type": "apoli:execute_command",
+                "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.8 0.6"
               }
             ]
           }
@@ -155,10 +149,8 @@
                 "amount": 0.6
               },
               {
-                "type": "apoli:play_sound",
-                "sound": "pooltoy:pump",
-                "volume": 1,
-                "pitch": 1
+                "type": "apoli:execute_command",
+                "command": "playsound pooltoy:pump player @a ~ ~ ~ 1 1"
               }
             ]
           }
@@ -184,10 +176,8 @@
             "compare_to": 200
           },
           "action": {
-            "type": "apoli:play_sound",
-            "sound": "pooltoy:creak",
-            "volume": 0.8,
-            "pitch": 0.8
+            "type": "apoli:execute_command",
+            "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.8 0.8"
           }
         },
         {
@@ -207,10 +197,8 @@
                 "operation": "add"
               },
               {
-                "type": "apoli:play_sound",
-                "sound": "pooltoy:valve",
-                "volume": 1,
-                "pitch": 1
+                "type": "apoli:execute_command",
+                "command": "playsound pooltoy:valve player @a ~ ~ ~ 1 1"
               },
               {
                 "type": "apoli:spawn_particles",
@@ -331,10 +319,8 @@
             "operation": "add"
           },
           {
-            "type": "apoli:play_sound",
-            "sound": "pooltoy:pump",
-            "volume": 1,
-            "pitch": 1
+            "type": "apoli:execute_command",
+            "command": "playsound pooltoy:pump player @a ~ ~ ~ 1 1"
           }
         ]
       }
