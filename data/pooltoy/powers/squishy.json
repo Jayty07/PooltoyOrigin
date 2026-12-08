@@ -17,7 +17,18 @@
         {
           "type": "apoli:if_else",
           "condition": {
-            "type": "apoli:sneaking"
+            "type": "apoli:and",
+            "conditions": [
+              {
+                "type": "apoli:sneaking"
+              },
+              {
+                "type": "apoli:resource",
+                "resource": "pooltoy:air_pressure",
+                "comparison": "<=",
+                "compare_to": 150
+              }
+            ]
           },
           "if_action": {
             "type": "apoli:and",
@@ -82,7 +93,7 @@
           "condition": {
             "type": "apoli:fall_distance",
             "comparison": ">=",
-            "compare_to": 2.0
+            "compare_to": 2
           },
           "if_action": {
             "type": "apoli:and",
@@ -90,8 +101,8 @@
               {
                 "type": "apoli:play_sound",
                 "sound": "minecraft:entity.fox.ambient",
-                "volume": 1.0,
-                "pitch": 1.0
+                "volume": 1,
+                "pitch": 1
               },
               {
                 "type": "apoli:and",
@@ -194,7 +205,18 @@
                 "action": {
                   "type": "apoli:if_else",
                   "condition": {
-                    "type": "apoli:sneaking"
+                    "type": "apoli:and",
+                    "conditions": [
+                      {
+                        "type": "apoli:sneaking"
+                      },
+                      {
+                        "type": "apoli:resource",
+                        "resource": "pooltoy:air_pressure",
+                        "comparison": "<=",
+                        "compare_to": 150
+                      }
+                    ]
                   },
                   "if_action": {
                     "type": "apoli:and",
@@ -335,7 +357,18 @@
                 "action": {
                   "type": "apoli:if_else",
                   "condition": {
-                    "type": "apoli:sneaking"
+                    "type": "apoli:and",
+                    "conditions": [
+                      {
+                        "type": "apoli:sneaking"
+                      },
+                      {
+                        "type": "apoli:resource",
+                        "resource": "pooltoy:air_pressure",
+                        "comparison": "<=",
+                        "compare_to": 150
+                      }
+                    ]
                   },
                   "if_action": {
                     "type": "apoli:and",
@@ -509,7 +542,18 @@
           "action": {
             "type": "apoli:if_else",
             "condition": {
-              "type": "apoli:sneaking"
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:sneaking"
+                },
+                {
+                  "type": "apoli:resource",
+                  "resource": "pooltoy:air_pressure",
+                  "comparison": "<=",
+                  "compare_to": 150
+                }
+              ]
             },
             "if_action": {
               "type": "apoli:and",
@@ -578,7 +622,18 @@
     "type": "apoli:action_over_time",
     "interval": 1,
     "condition": {
-      "type": "apoli:sneaking"
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:sneaking"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": "<=",
+          "compare_to": 150
+        }
+      ]
     },
     "rising_action": {
       "type": "apoli:and",
@@ -624,7 +679,18 @@
           "action": {
             "type": "apoli:if_else",
             "condition": {
-              "type": "apoli:sneaking"
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:sneaking"
+                },
+                {
+                  "type": "apoli:resource",
+                  "resource": "pooltoy:air_pressure",
+                  "comparison": "<=",
+                  "compare_to": 150
+                }
+              ]
             },
             "if_action": {
               "type": "apoli:and",
@@ -697,7 +763,18 @@
           "action": {
             "type": "apoli:if_else",
             "condition": {
-              "type": "apoli:sneaking"
+              "type": "apoli:and",
+              "conditions": [
+                {
+                  "type": "apoli:sneaking"
+                },
+                {
+                  "type": "apoli:resource",
+                  "resource": "pooltoy:air_pressure",
+                  "comparison": "<=",
+                  "compare_to": 150
+                }
+              ]
             },
             "if_action": {
               "type": "apoli:and",

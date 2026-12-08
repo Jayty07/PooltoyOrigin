@@ -94,7 +94,7 @@
           },
           "action": {
             "type": "apoli:play_sound",
-            "sound": "minecraft:entity.leash_knot.place",
+            "sound": "pooltoy:creak",
             "volume": 1,
             "pitch": 0.5
           }
@@ -121,13 +121,13 @@
               },
               {
                 "type": "apoli:play_sound",
-                "sound": "minecraft:entity.puffer_fish.blow_up",
+                "sound": "pooltoy:pump",
                 "volume": 1,
-                "pitch": 1.7
+                "pitch": 1.25
               },
               {
                 "type": "apoli:play_sound",
-                "sound": "minecraft:entity.leash_knot.place",
+                "sound": "pooltoy:creak",
                 "volume": 0.8,
                 "pitch": 0.6
               }
@@ -156,7 +156,7 @@
               },
               {
                 "type": "apoli:play_sound",
-                "sound": "minecraft:entity.puffer_fish.blow_up",
+                "sound": "pooltoy:pump",
                 "volume": 1,
                 "pitch": 1
               }
@@ -185,7 +185,7 @@
           },
           "action": {
             "type": "apoli:play_sound",
-            "sound": "minecraft:entity.leash_knot.place",
+            "sound": "pooltoy:creak",
             "volume": 0.8,
             "pitch": 0.8
           }
@@ -208,9 +208,9 @@
               },
               {
                 "type": "apoli:play_sound",
-                "sound": "minecraft:entity.puffer_fish.blow_out",
-                "volume": 0.9,
-                "pitch": 1.5
+                "sound": "pooltoy:valve",
+                "volume": 1,
+                "pitch": 1
               },
               {
                 "type": "apoli:spawn_particles",
@@ -332,7 +332,7 @@
           },
           {
             "type": "apoli:play_sound",
-            "sound": "minecraft:entity.puffer_fish.blow_up",
+            "sound": "pooltoy:pump",
             "volume": 1,
             "pitch": 1
           }

@@ -19,7 +19,7 @@ ENTITY_CONDITIONS = {
     "apoli:and", "apoli:or", "apoli:fluid_height", "apoli:sneaking",
     "apoli:swimming", "apoli:fall_flying", "apoli:submerged_in", "apoli:equipped_item",
     "apoli:relative_health", "apoli:health", "apoli:resource", "apoli:fall_distance",
-    "apoli:in_block", "apoli:biome", "apoli:dimension", "apoli:on_fire",
+    "apoli:in_block", "apoli:biome", "apoli:dimension", "apoli:on_fire", "apoli:moving",
 }
 BIOME_CONDITIONS = {"apoli:temperature"}
 BLOCK_CONDITIONS = {"apoli:offset", "apoli:fluid"}
@@ -38,6 +38,7 @@ POWER_META_KEYS = {"type", "name", "description", "hidden", "condition", "loadin
 
 errors = []
 resource_refs = []
+sound_refs = []
 resources = set()
 
 
@@ -93,6 +94,8 @@ def walk_entity_action(path, action):
         check_type(path, action.get("action"), ITEM_ACTIONS, "item action")
         return
     check_resource(path, action)
+    if action.get("type") == "apoli:play_sound":
+        sound_refs.append((path, action.get("sound", "")))
     if "condition" in action:
         walk_condition(path, action["condition"], ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)
     for key in ("action", "if_action", "else_action"):
@@ -179,6 +182,18 @@ def main():
     for path, resource in resource_refs:
         if resource not in resources:
             err(path, f"references missing resource {resource!r}")
+
+    sounds = load(ROOT / "assets/pooltoy/sounds.json") or {}
+    for event, entry in sounds.items():
+        used_keys.add(entry.get("subtitle"))
+        for sound in entry.get("sounds", []):
+            name = sound["name"] if isinstance(sound, dict) else sound
+            ogg = ROOT / "assets" / name.split(":")[0] / "sounds" / (name.split(":")[1] + ".ogg")
+            if not ogg.exists():
+                err(ROOT / "assets/pooltoy/sounds.json", f"{event}: missing sound file {name!r}")
+    for path, sound in sound_refs:
+        if sound.startswith("pooltoy:") and sound.split(":")[1] not in sounds:
+            err(path, f"plays missing sound event {sound!r}")
 
     for dt_path in sorted((ROOT / "data").glob("*/damage_type/*.json")):
         used_keys.add(f"death.attack.{(load(dt_path) or {}).get('message_id')}")

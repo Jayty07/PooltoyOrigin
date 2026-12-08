@@ -24,9 +24,15 @@
   "power.pooltoy.squeaky.name": "Squeaky",
   "power.pooltoy.squeaky.description": "You squeak when you get hurt, as long as you have at least 25% air to squeak with.",
   "power.pooltoy.squishy.name": "Squishy",
-  "power.pooltoy.squishy.description": "You squash and bounce back with a squeak (camera included) when you land or get hit, and squish down wider when you crouch. With 50% air or more, falls of 2+ blocks bounce you back up unless you're sneaking. Requires the Pehkui mod.",
+  "power.pooltoy.squishy.description": "You squash and bounce back with a squeak (camera included) when you land or get hit, and squish down wider when you crouch (up to 150% air). With 50% air or more, falls of 2+ blocks bounce you back up unless you're sneaking. Requires the Pehkui mod.",
   "power.pooltoy.air.name": "Air Pressure",
   "power.pooltoy.air.description": "You have an air gauge (0-300%, full at 100%). Hold the primary ability key to pump yourself up (costs hunger), or the secondary key to open your valve: the escaping air jets you forward. Both have limits. At 5% air or less you are too flat to pump yourself, and past 200% too round to reach your own valve. Then only another player can help: right-clicking you with an empty hand blows you up, sneak + right-click lets air out. You can pump far past full, up to 300%, but every pump makes you rounder and slower. Up to 200% an overinflated pooltoy slowly settles back to 100%; heat (hot biomes, the Nether, being on fire) expands your air and cold shrinks it.",
   "power.pooltoy.limp.name": "Limp",
-  "power.pooltoy.limp.description": "Without air your limbs have nothing to push with. Below 50% air you hit 25% weaker and mine 25% slower. Below 25% both are halved, you can't sprint, and you drag through water 30% slower."
+  "power.pooltoy.limp.description": "Without air your limbs have nothing to push with. Below 50% air you hit 25% weaker and mine 25% slower. Below 25% both are halved, you can't sprint, and you drag through water 30% slower.",
+  "power.pooltoy.stiff.name": "Stiff",
+  "power.pooltoy.stiff.description": "Past 125% air your taut skin squeaks and creaks whenever you move, louder and faster past 200%. Past 150% you are too stiff to bend: crouching only makes you creak. You don't duck, your view doesn't drop, you don't slow down, and sneaking no longer cancels your slow fall or your bounce. Staying upright requires the Pehkui mod.",
+  "subtitles.pooltoy.creak": "Pooltoy creaks",
+  "subtitles.pooltoy.squeak": "Pooltoy squeaks",
+  "subtitles.pooltoy.pump": "Pooltoy inflates",
+  "subtitles.pooltoy.valve": "Air escapes"
 }

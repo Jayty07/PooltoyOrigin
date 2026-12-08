@@ -12,6 +12,7 @@
     "pooltoy:deflate",
     "pooltoy:leak",
     "pooltoy:limp",
+    "pooltoy:stiff",
     "pooltoy:squeaky",
     "pooltoy:squishy",
     "pooltoy:bouncy",

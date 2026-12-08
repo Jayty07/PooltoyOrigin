@@ -35,8 +35,19 @@
       "type": "apoli:and",
       "conditions": [
         {
-          "type": "apoli:sneaking",
-          "inverted": true
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:sneaking",
+              "inverted": true
+            },
+            {
+              "type": "apoli:resource",
+              "resource": "pooltoy:air_pressure",
+              "comparison": ">",
+              "compare_to": 150
+            }
+          ]
         },
         {
           "type": "apoli:fall_flying",
