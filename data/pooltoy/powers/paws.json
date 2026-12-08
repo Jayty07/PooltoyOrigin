@@ -1,0 +1,142 @@
+{
+  "type": "apoli:multiple",
+  "name": "power.pooltoy.paws.name",
+  "description": "power.pooltoy.paws.description",
+  "hidden": false,
+  "fumble": {
+    "type": "apoli:prevent_item_use",
+    "item_condition": {
+      "type": "apoli:ingredient",
+      "ingredient": {
+        "tag": "pooltoy:fiddly"
+      }
+    }
+  },
+  "mitts": {
+    "type": "apoli:prevent_item_use",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": ">",
+      "compare_to": 150
+    }
+  },
+  "loose_grip": {
+    "type": "apoli:modify_damage_dealt",
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_projectile",
+      "inverted": true
+    },
+    "condition": {
+      "type": "apoli:equipped_item",
+      "equipment_slot": "mainhand",
+      "item_condition": {
+        "type": "apoli:or",
+        "conditions": [
+          {
+            "type": "apoli:ingredient",
+            "ingredient": {
+              "tag": "minecraft:swords"
+            }
+          },
+          {
+            "type": "apoli:ingredient",
+            "ingredient": {
+              "tag": "minecraft:axes"
+            }
+          }
+        ]
+      }
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.35
+    }
+  },
+  "bap": {
+    "type": "apoli:modify_damage_dealt",
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_projectile",
+      "inverted": true
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:equipped_item",
+          "equipment_slot": "mainhand",
+          "item_condition": {
+            "type": "apoli:empty"
+          }
+        },
+        {
+          "type": "apoli:and",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "pooltoy:air_pressure",
+              "comparison": ">=",
+              "compare_to": 50
+            },
+            {
+              "type": "apoli:resource",
+              "resource": "pooltoy:air_pressure",
+              "comparison": "<=",
+              "compare_to": 100
+            }
+          ]
+        }
+      ]
+    },
+    "bientity_action": {
+      "type": "apoli:add_velocity",
+      "z": 1.4,
+      "y": 0.4
+    },
+    "self_action": {
+      "type": "apoli:play_sound",
+      "sound": "minecraft:entity.slime.attack",
+      "volume": 0.9,
+      "pitch": 1.3
+    }
+  },
+  "big_bap": {
+    "type": "apoli:modify_damage_dealt",
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_projectile",
+      "inverted": true
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:equipped_item",
+          "equipment_slot": "mainhand",
+          "item_condition": {
+            "type": "apoli:empty"
+          }
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">",
+          "compare_to": 100
+        }
+      ]
+    },
+    "bientity_action": {
+      "type": "apoli:add_velocity",
+      "z": 2,
+      "y": 0.55
+    },
+    "self_action": {
+      "type": "apoli:play_sound",
+      "sound": "minecraft:entity.slime.attack",
+      "volume": 0.9,
+      "pitch": 1
+    }
+  }
+}

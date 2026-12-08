@@ -26,6 +26,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 2.2 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.5 @s"
               }
             ]
           }
@@ -47,6 +51,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 2.08 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.55 @s"
               }
             ]
           }
@@ -68,6 +76,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.96 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.6 @s"
               }
             ]
           }
@@ -89,6 +101,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.84 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.65 @s"
               }
             ]
           }
@@ -110,6 +126,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.72 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.7 @s"
               }
             ]
           }
@@ -131,6 +151,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.6 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.75 @s"
               }
             ]
           }
@@ -152,6 +176,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.48 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.8 @s"
               }
             ]
           }
@@ -173,6 +201,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.36 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.85 @s"
               }
             ]
           }
@@ -194,6 +226,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.24 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.9 @s"
               }
             ]
           }
@@ -215,6 +251,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1.12 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 0.95 @s"
               }
             ]
           }
@@ -236,6 +276,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 1 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -257,6 +301,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.95 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -278,6 +326,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.9 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -299,6 +351,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.85 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -320,6 +376,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.8 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -341,6 +401,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.76 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -362,6 +426,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.72 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -383,6 +451,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.68 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -404,6 +476,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.65 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -425,6 +501,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.62 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -446,6 +526,10 @@
               {
                 "type": "apoli:execute_command",
                 "command": "scale set pehkui:width 0.6 @s"
+              },
+              {
+                "type": "apoli:execute_command",
+                "command": "scale set pehkui:reach 1 @s"
               }
             ]
           }
@@ -465,6 +549,10 @@
         {
           "type": "apoli:execute_command",
           "command": "scale delay set pehkui:width 10 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay set pehkui:reach 10 @s"
         }
       ]
     },
@@ -478,6 +566,10 @@
         {
           "type": "apoli:execute_command",
           "command": "scale delay set pehkui:width 10 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay set pehkui:reach 10 @s"
         }
       ]
     },
@@ -499,6 +591,14 @@
         {
           "type": "apoli:execute_command",
           "command": "scale delay reset pehkui:width @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale reset pehkui:reach @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale delay reset pehkui:reach @s"
         }
       ]
     }

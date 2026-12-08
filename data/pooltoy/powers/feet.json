@@ -1,0 +1,52 @@
+{
+  "type": "apoli:multiple",
+  "name": "power.pooltoy.feet.name",
+  "description": "power.pooltoy.feet.description",
+  "hidden": false,
+  "no_boots": {
+    "type": "apoli:restrict_armor",
+    "feet": {
+      "type": "apoli:empty",
+      "inverted": true
+    }
+  },
+  "stomp": {
+    "type": "apoli:action_on_land",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">=",
+          "compare_to": 50
+        },
+        {
+          "type": "apoli:fall_distance",
+          "comparison": ">=",
+          "compare_to": 3
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:area_of_effect",
+          "radius": 2.5,
+          "bientity_action": {
+            "type": "apoli:add_velocity",
+            "z": 1.2,
+            "y": 0.45
+          }
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:entity.slime.attack",
+          "volume": 1,
+          "pitch": 0.7
+        }
+      ]
+    }
+  }
+}

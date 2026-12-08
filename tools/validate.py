@@ -14,6 +14,7 @@ POWER_TYPES = {
     "apoli:action_when_damage_taken", "apoli:conditioned_attribute", "apoli:action_on_land",
     "apoli:active_self", "apoli:action_on_being_used",
     "apoli:prevent_sprinting", "apoli:modify_damage_dealt", "apoli:modify_break_speed",
+    "apoli:prevent_item_use", "apoli:restrict_armor",
 }
 ENTITY_CONDITIONS = {
     "apoli:and", "apoli:or", "apoli:fluid_height", "apoli:sneaking",
@@ -30,7 +31,8 @@ ITEM_ACTIONS = {"apoli:consume"}
 ENTITY_ACTIONS = {"apoli:gain_air", "apoli:execute_command", "apoli:and", "apoli:if_else_list",
                   "apoli:change_resource", "apoli:damage", "apoli:play_sound",
                   "apoli:delay", "apoli:if_else", "apoli:add_velocity",
-                  "apoli:exhaust", "apoli:spawn_particles", "apoli:equipped_item_action"}
+                  "apoli:exhaust", "apoli:spawn_particles", "apoli:equipped_item_action",
+                  "apoli:area_of_effect"}
 BIENTITY_ACTIONS = {"apoli:add_velocity", "apoli:target_action"}
 BIENTITY_CONDITIONS = {"apoli:and", "apoli:actor_condition", "apoli:target_condition"}
 
@@ -94,6 +96,8 @@ def walk_entity_action(path, action):
         check_type(path, action.get("action"), ITEM_ACTIONS, "item action")
         return
     check_resource(path, action)
+    if action.get("type") == "apoli:area_of_effect":
+        check_type(path, action.get("bientity_action"), BIENTITY_ACTIONS, "bi-entity action")
     # apoli:play_sound only accepts registered sound events, and a mod without code can't register any,
     # so the mod's own sounds are played with the playsound command instead.
     if action.get("type") == "apoli:play_sound" and not action.get("sound", "").startswith("minecraft:"):
@@ -123,10 +127,13 @@ def check_power(path, power, top_level):
     hud_condition = power.get("hud_render", {}).get("condition")
     if hud_condition:
         walk_condition(path, hud_condition, ENTITY_CONDITIONS, "entity condition", ENTITY_NESTED)
+    for slot in ("head", "chest", "legs", "feet"):
+        if power.get("type") == "apoli:restrict_armor" and slot in power:
+            walk_condition(path, power[slot], ITEM_CONDITIONS, "item condition", ITEM_NESTED)
     if "damage_condition" in power:
         walk_condition(path, power["damage_condition"], DAMAGE_CONDITIONS, "damage condition", DAMAGE_NESTED)
     for key in power:
-        if key in ("entity_action", "rising_action", "falling_action") or key.startswith("entity_action_"):
+        if key in ("entity_action", "rising_action", "falling_action", "self_action") or key.startswith("entity_action_"):
             walk_entity_action(path, power[key])
     if "bientity_action" in power:
         check_type(path, power["bientity_action"], BIENTITY_ACTIONS, "bi-entity action")

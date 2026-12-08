@@ -33,5 +33,9 @@
   "power.pooltoy.stiff.description": "Past 125% air your taut skin creaks whenever you move, louder and faster past 200%. Past 150% you are too stiff to bend: crouching only makes you creak. You don't duck, your view doesn't drop, you don't slow down, and sneaking no longer cancels your slow fall or your bounce. Staying upright requires the Pehkui mod.",
   "subtitles.pooltoy.creak": "Pooltoy creaks",
   "subtitles.pooltoy.pump": "Pooltoy inflates",
-  "subtitles.pooltoy.valve": "Air escapes"
+  "subtitles.pooltoy.valve": "Air escapes",
+  "power.pooltoy.paws.name": "Bappy Paws",
+  "power.pooltoy.paws.description": "Your paws are big, round and nearly fingerless. You can't use bows, crossbows, fishing rods, spyglasses, shields, tridents or goat horns, and swords and axes hit 35% weaker in your grip. An empty paw barely hurts, but with 50% air or more it baps your target flying, harder still when overinflated. Past 150% air your paws are taut mitts and you can't use held items at all (no eating, drinking or throwing). The rounder you get, the shorter your arms reach: 5% less per 20% air past 110%, down to half reach at 290% (requires the Pehkui mod).",
+  "power.pooltoy.feet.name": "Big Feet",
+  "power.pooltoy.feet.description": "Boots don't fit over inflatable feet. In return, landing from a fall of 3+ blocks with at least 50% air baps everything within 2.5 blocks away from you."
 }
