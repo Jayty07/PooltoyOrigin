@@ -1,0 +1,18 @@
+{
+  "type": "apoli:action_when_damage_taken",
+  "name": "power.pooltoy.squeaky.name",
+  "description": "power.pooltoy.squeaky.description",
+  "hidden": false,
+  "entity_action": {
+    "type": "apoli:play_sound",
+    "sound": "minecraft:entity.fox.ambient",
+    "volume": 1,
+    "pitch": 1
+  },
+  "condition": {
+    "type": "apoli:resource",
+    "resource": "pooltoy:air_pressure",
+    "comparison": ">=",
+    "compare_to": 25
+  }
+}

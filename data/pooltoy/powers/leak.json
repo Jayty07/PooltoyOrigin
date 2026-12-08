@@ -1,0 +1,347 @@
+{
+  "type": "apoli:multiple",
+  "name": "power.pooltoy.leak.name",
+  "description": "power.pooltoy.leak.description",
+  "hidden": false,
+  "punctures": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 5,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": true,
+      "bar_index": 3,
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "pooltoy:leak_punctures",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    }
+  },
+  "puncture": {
+    "type": "apoli:action_when_damage_taken",
+    "damage_condition": {
+      "type": "apoli:or",
+      "conditions": [
+        {
+          "type": "apoli:in_tag",
+          "tag": "pooltoy:sharp"
+        },
+        {
+          "type": "apoli:and",
+          "conditions": [
+            {
+              "type": "apoli:in_tag",
+              "tag": "minecraft:is_projectile",
+              "inverted": true
+            },
+            {
+              "type": "apoli:attacker",
+              "entity_condition": {
+                "type": "apoli:equipped_item",
+                "equipment_slot": "mainhand",
+                "item_condition": {
+                  "type": "apoli:or",
+                  "conditions": [
+                    {
+                      "type": "apoli:ingredient",
+                      "ingredient": {
+                        "tag": "minecraft:swords"
+                      }
+                    },
+                    {
+                      "type": "apoli:ingredient",
+                      "ingredient": {
+                        "tag": "minecraft:axes"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "pooltoy:air_pressure",
+        "comparison": ">",
+        "compare_to": 100
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:change_resource",
+            "resource": "pooltoy:leak_punctures",
+            "change": 3,
+            "operation": "add"
+          },
+          {
+            "type": "apoli:change_resource",
+            "resource": "pooltoy:air_pressure",
+            "change": -40,
+            "operation": "add"
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.generic.explode",
+            "volume": 1,
+            "pitch": 1.8
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.firework_rocket.blast",
+            "volume": 1,
+            "pitch": 1
+          },
+          {
+            "type": "apoli:spawn_particles",
+            "particle": "minecraft:poof",
+            "count": 30,
+            "speed": 0.2,
+            "spread": {
+              "x": 0.4,
+              "y": 0.5,
+              "z": 0.4
+            },
+            "offset_y": 0.9
+          }
+        ]
+      },
+      "else_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:change_resource",
+            "resource": "pooltoy:leak_punctures",
+            "change": 1,
+            "operation": "add"
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.puffer_fish.blow_out",
+            "volume": 1,
+            "pitch": 1
+          }
+        ]
+      }
+    }
+  },
+  "melt": {
+    "type": "apoli:action_when_damage_taken",
+    "cooldown": 60,
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_fire"
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:change_resource",
+          "resource": "pooltoy:leak_punctures",
+          "change": 1,
+          "operation": "add"
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:block.fire.extinguish",
+          "volume": 0.8,
+          "pitch": 1.4
+        }
+      ]
+    }
+  },
+  "drain": {
+    "type": "apoli:action_over_time",
+    "interval": 20,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:leak_punctures",
+          "comparison": ">",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">",
+          "compare_to": 0
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:if_else_list",
+          "actions": [
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "pooltoy:leak_punctures",
+                "comparison": ">=",
+                "compare_to": 5
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:change_resource",
+                    "resource": "pooltoy:air_pressure",
+                    "change": -10,
+                    "operation": "add"
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.puffer_fish.blow_out",
+                    "volume": 1,
+                    "pitch": 1.3
+                  }
+                ]
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "pooltoy:leak_punctures",
+                "comparison": ">=",
+                "compare_to": 4
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:change_resource",
+                    "resource": "pooltoy:air_pressure",
+                    "change": -8,
+                    "operation": "add"
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.puffer_fish.blow_out",
+                    "volume": 0.86,
+                    "pitch": 1.42
+                  }
+                ]
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "pooltoy:leak_punctures",
+                "comparison": ">=",
+                "compare_to": 3
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:change_resource",
+                    "resource": "pooltoy:air_pressure",
+                    "change": -6,
+                    "operation": "add"
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.puffer_fish.blow_out",
+                    "volume": 0.72,
+                    "pitch": 1.54
+                  }
+                ]
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "pooltoy:leak_punctures",
+                "comparison": ">=",
+                "compare_to": 2
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:change_resource",
+                    "resource": "pooltoy:air_pressure",
+                    "change": -4,
+                    "operation": "add"
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.puffer_fish.blow_out",
+                    "volume": 0.58,
+                    "pitch": 1.66
+                  }
+                ]
+              }
+            },
+            {
+              "condition": {
+                "type": "apoli:resource",
+                "resource": "pooltoy:leak_punctures",
+                "comparison": ">=",
+                "compare_to": 1
+              },
+              "action": {
+                "type": "apoli:and",
+                "actions": [
+                  {
+                    "type": "apoli:change_resource",
+                    "resource": "pooltoy:air_pressure",
+                    "change": -2,
+                    "operation": "add"
+                  },
+                  {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.puffer_fish.blow_out",
+                    "volume": 0.44,
+                    "pitch": 1.78
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:submerged_in",
+            "fluid": "minecraft:water"
+          },
+          "if_action": {
+            "type": "apoli:spawn_particles",
+            "particle": "minecraft:bubble_column_up",
+            "count": 8,
+            "speed": 0.05,
+            "spread": {
+              "x": 0.4,
+              "y": 0.5,
+              "z": 0.4
+            },
+            "offset_y": 0.9
+          },
+          "else_action": {
+            "type": "apoli:spawn_particles",
+            "particle": "minecraft:cloud",
+            "count": 2,
+            "speed": 0.03,
+            "spread": {
+              "x": 0.4,
+              "y": 0.5,
+              "z": 0.4
+            },
+            "offset_y": 0.9
+          }
+        }
+      ]
+    }
+  }
+}

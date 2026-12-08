@@ -1,0 +1,139 @@
+{
+  "type": "apoli:multiple",
+  "name": "power.pooltoy.stiff.name",
+  "description": "power.pooltoy.stiff.description",
+  "hidden": false,
+  "no_duck": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:sneaking"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">",
+          "compare_to": 150
+        }
+      ]
+    },
+    "rising_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "scale set pehkui:hitbox_height 1.2 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale set pehkui:eye_height 1.275 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "playsound pooltoy:creak player @a ~ ~ ~ 1 0.9"
+        }
+      ]
+    },
+    "falling_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "scale set pehkui:hitbox_height 1 @s"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scale set pehkui:eye_height 1 @s"
+        }
+      ]
+    }
+  },
+  "no_creep": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 1,
+    "modifier": {
+      "attribute": "minecraft:generic.movement_speed",
+      "name": "Pooltoy too stiff to sneak",
+      "value": 2.33,
+      "operation": "multiply_total"
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:sneaking"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">",
+          "compare_to": 150
+        }
+      ]
+    }
+  },
+  "cleanup": {
+    "type": "apoli:action_on_callback",
+    "entity_action_respawned": {
+      "type": "apoli:execute_command",
+      "command": "scale set pehkui:hitbox_height 1 @s"
+    },
+    "entity_action_removed": {
+      "type": "apoli:execute_command",
+      "command": "scale reset pehkui:hitbox_height @s"
+    }
+  },
+  "creak_taut": {
+    "type": "apoli:action_over_time",
+    "interval": 40,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:moving"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">",
+          "compare_to": 125
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": "<=",
+          "compare_to": 200
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.6 1"
+    }
+  },
+  "creak_bloated": {
+    "type": "apoli:action_over_time",
+    "interval": 25,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:moving"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">",
+          "compare_to": 200
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "playsound pooltoy:creak player @a ~ ~ ~ 0.9 0.85"
+    }
+  }
+}

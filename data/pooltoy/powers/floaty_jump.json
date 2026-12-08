@@ -1,0 +1,104 @@
+{
+  "type": "apoli:multiple",
+  "name": "power.pooltoy.floaty_jump.name",
+  "description": "power.pooltoy.floaty_jump.description",
+  "hidden": false,
+  "jump": {
+    "type": "apoli:modify_jump",
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": 0.25
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">=",
+          "compare_to": 50
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": "<=",
+          "compare_to": 150
+        }
+      ]
+    }
+  },
+  "slow_fall": {
+    "type": "apoli:modify_falling",
+    "velocity": 0.04,
+    "take_fall_damage": true,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:or",
+          "conditions": [
+            {
+              "type": "apoli:sneaking",
+              "inverted": true
+            },
+            {
+              "type": "apoli:resource",
+              "resource": "pooltoy:air_pressure",
+              "comparison": ">",
+              "compare_to": 150
+            }
+          ]
+        },
+        {
+          "type": "apoli:fall_flying",
+          "inverted": true
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "pooltoy:air_pressure",
+          "comparison": ">=",
+          "compare_to": 25
+        }
+      ]
+    }
+  },
+  "limp_jump": {
+    "type": "apoli:modify_jump",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": "<",
+      "compare_to": 25
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.3
+    }
+  },
+  "bloated_jump": {
+    "type": "apoli:modify_jump",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": ">",
+      "compare_to": 200
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.5
+    }
+  },
+  "flat_jump": {
+    "type": "apoli:modify_jump",
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "pooltoy:air_pressure",
+      "comparison": "<=",
+      "compare_to": 5
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "value": -0.3
+    }
+  }
+}

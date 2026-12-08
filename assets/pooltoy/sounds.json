@@ -1,0 +1,26 @@
+{
+  "creak": {
+    "subtitle": "subtitles.pooltoy.creak",
+    "sounds": [
+      "pooltoy:limb_creak_1",
+      "pooltoy:limb_creak_2",
+      "pooltoy:limb_creak_3",
+      "pooltoy:limb_creak_4",
+      "pooltoy:limb_creak_5"
+    ]
+  },
+  "pump": {
+    "subtitle": "subtitles.pooltoy.pump",
+    "sounds": [
+      "pooltoy:pump_stroke_1",
+      "pooltoy:pump_stroke_2",
+      "pooltoy:pump_stroke_3"
+    ]
+  },
+  "valve": {
+    "subtitle": "subtitles.pooltoy.valve",
+    "sounds": [
+      "pooltoy:valve_open"
+    ]
+  }
+}
