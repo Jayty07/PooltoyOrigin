@@ -88,7 +88,7 @@
   },
   "creak_taut": {
     "type": "apoli:action_over_time",
-    "interval": 16,
+    "interval": 40,
     "condition": {
       "type": "apoli:and",
       "conditions": [
@@ -116,7 +116,7 @@
   },
   "creak_bloated": {
     "type": "apoli:action_over_time",
-    "interval": 10,
+    "interval": 25,
     "condition": {
       "type": "apoli:and",
       "conditions": [
